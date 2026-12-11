@@ -114,3 +114,51 @@ python -m pytest -q tests/test_api.py
 Ejecución local: `uvicorn app.main:app --host 127.0.0.1 --port 8000` y abrir `http://127.0.0.1:8000/docs`.
 
 Ejecución contenerizada: `docker build -t customer-churn-api:entrega-2 .` y `docker compose up --build -d`. La API queda publicada en el puerto 8000. Más detalle en `docs/ENTREGA_2_PASO_A_PASO.md`.
+
+## Entrega Final — CI/CD, deployment y observabilidad
+
+### CI/CD y GHCR
+
+El workflow `.github/workflows/ci-cd.yml` ejecuta checkout, instalación de dependencias, verificación del artefacto del modelo y `pytest`. La publicación a GitHub Container Registry depende del éxito de los tests. La imagen se publica con tags explícitos de rama, versión y SHA; no se depende de `latest`.
+
+Imagen: `ghcr.io/pabloamagnifico/customer-churn-ml:<tag>`.
+
+### Release
+
+La release académica de referencia es `v1.0.0`. El procedimiento está en `docs/CI_CD_GHCR_RELEASE.md`.
+
+### Deployment Linux
+
+El procedimiento para login en GHCR, pull, configuración de `IMAGE_TAG`, arranque, actualización, logs y parada está en `docs/DEPLOYMENT_LINUX_RUNBOOK.md`. Se requiere un host Linux independiente del equipo de desarrollo con Docker Engine y Docker Compose.
+
+### Logging y health
+
+La API expone `GET /health` y `POST /predict`. Cada solicitud se identifica con `request_id`; los logs registran estado, errores, versión de modelo y latencia. El runbook explica cómo diagnosticar caída, errores HTTP y aumentos de latencia.
+
+### Data Drift
+
+El análisis compara `data/raw/customer_churn_historical.csv` como referencia con `data/production/customer_churn_current.csv` como lote observado, excluyendo identificador y variable objetivo. Ejecutar `python monitoring/run_drift_report.py` después de recuperar el histórico con DVC. Los informes se guardan en `reports/drift/`. Drift no implica automáticamente degradación ni reentrenamiento.
+
+## Entrega Final — CI/CD, deployment y observabilidad
+
+### CI/CD y GHCR
+
+El workflow `.github/workflows/ci-cd.yml` ejecuta checkout, instalación de dependencias, verificación del artefacto del modelo y `pytest`. La publicación a GitHub Container Registry depende del éxito de los tests. La imagen se publica con tags explícitos de rama, versión y SHA; no se depende de `latest`.
+
+Imagen: `ghcr.io/pabloamagnifico/customer-churn-ml:<tag>`.
+
+### Release
+
+La release académica de referencia es `v1.0.0`. El procedimiento está en `docs/CI_CD_GHCR_RELEASE.md`.
+
+### Deployment Linux
+
+El procedimiento para login en GHCR, pull, configuración de `IMAGE_TAG`, arranque, actualización, logs y parada está en `docs/DEPLOYMENT_LINUX_RUNBOOK.md`. Se requiere un host Linux independiente del equipo de desarrollo con Docker Engine y Docker Compose.
+
+### Logging y health
+
+La API expone `GET /health` y `POST /predict`. Cada solicitud se identifica con `request_id`; los logs registran estado, errores, versión de modelo y latencia. El runbook explica cómo diagnosticar caída, errores HTTP y aumentos de latencia.
+
+### Data Drift
+
+El análisis compara `data/raw/customer_churn_historical.csv` como referencia con `data/production/customer_churn_current.csv` como lote observado, excluyendo identificador y variable objetivo. Ejecutar `python monitoring/run_drift_report.py` después de recuperar el histórico con DVC. Los informes se guardan en `reports/drift/`. Drift no implica automáticamente degradación ni reentrenamiento.

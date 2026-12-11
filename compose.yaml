@@ -1,13 +1,18 @@
 services:
   api:
-    build: .
-    image: customer-churn-api:entrega-2
+    image: ghcr.io/pabloamagnifico/customer-churn-ml:${IMAGE_TAG:-v1.0.0}
     container_name: customer-churn-api
     ports:
       - "8000:8000"
     environment:
       MODEL_PATH: /app/models/candidate_logistic_c1.joblib
-      MODEL_VERSION: logistic_c1-candidate
+      MODEL_METADATA_PATH: /app/models/candidate_logistic_c1.metadata.json
       PREDICTION_THRESHOLD: "0.50"
       LOG_LEVEL: INFO
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s

@@ -25,3 +25,8 @@ models/*.joblib
 .DS_Store
 .vscode/
 .idea/
+
+# Final delivery generated monitoring outputs
+reports/drift/*.html
+reports/drift/*.json
+!reports/drift/.gitkeep

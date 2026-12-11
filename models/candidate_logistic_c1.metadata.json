@@ -1,0 +1,28 @@
+{
+  "model_name": "customer-churn",
+  "model_version": "logistic_c1-candidate",
+  "training_run": "logistic_c1",
+  "artifact_file": "candidate_logistic_c1.joblib",
+  "artifact_sha256": "13281efd645fa144dab7f16b71c75c3bf4f1cc5562eebb65bce514e3a3b8aba0",
+  "created_at_utc": "2026-12-11T20:20:02.778729+00:00",
+  "selection_metrics": {
+    "run_name": "logistic_c1",
+    "accuracy": 0.794889992902768,
+    "precision": 0.6640316205533597,
+    "recall": 0.45161290322580644,
+    "f1": 0.5376,
+    "roc_auc": 0.8119938615319211,
+    "tn": 952,
+    "fp": 85,
+    "fn": 204,
+    "tp": 168,
+    "param_strategy": NaN,
+    "param_random_state": NaN,
+    "param_C": 1.0,
+    "param_max_iter": 2000.0,
+    "param_solver": "liblinear",
+    "param_n_estimators": NaN,
+    "param_max_depth": NaN,
+    "param_min_samples_leaf": NaN
+  }
+}
